@@ -1,13 +1,13 @@
-# 声云 录音卡 / CB08 录音笔处理程序
+# 蓝牙录音卡 / 录音笔处理程序
 
 **Language / 语言:** The Web console supports `中文` and `English`; switch languages from the selector in the top-right corner.
 
-基于《CB08 通讯协议 V1.0》（`docs/协议.md`）实现的录音笔 BLE 桌面处理程序：
+基于《录音卡 通讯协议 V1.0》（`docs/协议.md`）实现的录音笔 BLE 桌面处理程序：
 Python + [bleak](https://github.com/hbldh/bleak)，提供**命令行 REPL** 和 **Web 控制台**两套界面，
 覆盖协议全部 4 个命令类型。离线 ASR/TTS 已独立放入项目根目录的
 [`Speech-to-text—text-to-speech`](../Speech-to-text%E2%80%94text-to-speech/README.md)，本 Demo 暂不直接修改语音 SDK。
 
-已在真机（声云 录音卡，广播名 CB08）上完整验证：扫描 → 连接 → 鉴权 → 巡检 → 列表 → 下载 → 转文字。
+已在真机（录音卡，上完整验证：扫描 → 连接 → 鉴权 → 巡检 → 列表 → 下载 → 转文字。
 
 ## 功能一览
 
@@ -164,7 +164,7 @@ record> transcribe 0      # 语音转文字（未下载会先自动下载）
   `0x` 前缀 → hex→32B → 长度断言），非法输入**不产生任何 TX 帧**；日志与界面
   只显示脱敏后的 key
   - ⚠️ 厂商《录音笔与APP通讯协议（20260313）》**未收录**这组命令（其控制命令
-    止于 CMD 13），CB08 固件是否支持需真机确认；不支持的固件表现为**超时**
+    止于 CMD 13），录音卡 固件是否支持需真机确认；不支持的固件表现为**超时**
     而非错误码
   - ⚠️ AuthKey 以**明文**随帧下发，BLE 抓包可直接拿到密钥；不要把 key 写进
     代码仓库或分发出去的网页产物（本 Demo 的 Web 页面为方便联调预置了一个
